@@ -1,7 +1,7 @@
 // Which image goes where. Names refer to files in public/images (see scripts/optimize-images.mjs).
 // "still-*" are frames from the hero video (sharp, 1920px) and are used for large backgrounds.
 export const PICKS = {
-  story: ["still-kebab", "still-grill", "still-laffa"],
+  story: ["gallery-38", "gallery-19", "gallery-40"],
   signature: ["gallery-41", "gallery-39", "gallery-37"],
   vip: "gallery-11",
   about: "still-steak",

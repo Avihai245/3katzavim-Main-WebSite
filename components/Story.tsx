@@ -35,7 +35,7 @@ export default function Story({ steps }: { steps: Step[] }) {
             anticipatePin: 1,
           },
         });
-        gsap.set(slides, { scale: 1.12 });
+        gsap.set(slides, { scale: 1.05 });
         steps.forEach((_, i) => {
           const at = i;
           tl.to(slides[i], { scale: 1, duration: 1 }, at);

@@ -593,7 +593,10 @@ section {
 }
 .story-media {
   position: relative;
-  height: min(76svh, 760px);
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 3 / 2;
+  justify-self: end;
   border-radius: 4px;
   overflow: hidden;
   background: var(--bg-3);
@@ -678,7 +681,7 @@ section {
     padding-top: 60px;
   }
   .story-media {
-    height: 48svh;
+    max-width: none;
   }
   .story-text {
     height: 230px;
