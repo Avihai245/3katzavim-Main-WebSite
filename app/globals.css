@@ -1911,3 +1911,13 @@ html.a11y-still .rv,
 .page-events .sec-head {
   margin-bottom: clamp(26px, 3vw, 40px);
 }
+.reels-3 .reels {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 980px;
+  margin-inline: auto;
+}
+@media (max-width: 1000px) {
+  .reels-3 .reels {
+    grid-template-columns: none;
+  }
+}

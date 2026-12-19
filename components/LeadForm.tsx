@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Props = { kind: "event" | "contact"; title?: string };
 
-const EVENT_TYPES = ["יום הולדת", "אירוע משפחתי", "אירוע חברה", "בר / בת מצווה", "ארוחה עסקית", "אחר"];
+const EVENT_TYPES = ["אירוע חברה", "ברית", "בר/ת מצווה", "אחר"];
 
 export default function LeadForm({ kind, title }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
@@ -94,19 +94,17 @@ export default function LeadForm({ kind, title }: Props) {
             </div>
           </>
         )}
-        <div className="field full">
-          <label htmlFor={`${kind}-msg`}>{kind === "event" ? "ספרו לנו על האירוע" : "הודעה"}</label>
-          <textarea id={`${kind}-msg`} name="message" />
-        </div>
+        {kind === "contact" && (
+          <div className="field full">
+            <label htmlFor={`${kind}-msg`}>הודעה</label>
+            <textarea id={`${kind}-msg`} name="message" />
+          </div>
+        )}
         <label className="check full">
           <input type="checkbox" name="consent" value="yes" required />
           <span>
             אני מאשר/ת את <Link href="/privacy">מדיניות הפרטיות</Link>
           </span>
-        </label>
-        <label className="check full">
-          <input type="checkbox" name="marketing" value="yes" />
-          <span>אשמח לקבל עדכונים והטבות מהמסעדה (לא חובה)</span>
         </label>
         <div className="full" style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
           <button className="btn btn-solid" type="submit" disabled={state === "sending"}>

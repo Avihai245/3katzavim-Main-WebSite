@@ -33,7 +33,6 @@ export async function POST(req: Request) {
     event_date: clean(b.date, 20),
     message: clean(b.message, 2000),
     privacy_consent: true,
-    marketing_consent: b.marketing === "yes",
     submitted_at: new Date().toISOString(),
   };
   try {

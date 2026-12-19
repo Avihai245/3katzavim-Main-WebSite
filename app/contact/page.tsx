@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="צור קשר" title="דברו איתנו" lead="הזמנת שולחן, טייק אווי או כל שאלה. אנחנו כאן." image={img(PICKS.contactHero, "")} />
+      <PageHero eyebrow="צור קשר" title="דברו איתנו" lead="הזמנת שולחן, טייק אווי או כל שאלה. אנחנו כאן." image={img(PICKS.contactHero, "")} video={{ src: "/videos/hero-desktop.mp4", poster: "/videos/hero-desktop.jpg" }} />
       <section className="sec">
         <div className="wrap split">
           <div className="split-body rv">
