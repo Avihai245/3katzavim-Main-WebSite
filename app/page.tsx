@@ -74,7 +74,7 @@ export default function Home() {
         <span className="scroll-cue" aria-hidden="true" />
       </section>
 
-      <section className="sec">
+      <section className="sec manifesto-sec">
         <div className="wrap">
           <Manifesto
             eyebrow="הסיפור שלנו"

@@ -28,7 +28,7 @@ export default function Story({ steps }: { steps: Step[] }) {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: ".story-pin",
-            start: "top top",
+            start: "center center",
             end: () => "+=" + window.innerHeight * (steps.length * 0.9),
             pin: true,
             scrub: 0.8,

@@ -585,7 +585,8 @@ section {
   position: relative;
 }
 .story-pin {
-  height: 100svh;
+  min-height: 560px;
+  padding: 40px var(--pad);
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -678,7 +679,9 @@ section {
     grid-template-rows: auto auto;
     align-content: center;
     gap: 22px;
-    padding-top: 60px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
   .story-media {
     max-width: none;
@@ -1920,4 +1923,8 @@ html.a11y-still .rv,
   .reels-3 .reels {
     grid-template-columns: none;
   }
+}
+
+.sec.manifesto-sec {
+  padding-bottom: clamp(30px, 4vw, 60px);
 }
