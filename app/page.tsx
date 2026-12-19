@@ -159,22 +159,26 @@ export default function Home() {
             לכל התמונות
           </Link>
         </div>
-        <div className="strip-wrap rv">
-          <div className="strip">
-            {PICKS.strip.map((n) => (
-              <figure key={n}>
-                <Pic i={img(n, "שלושת הקצבים")} />
-              </figure>
-            ))}
+        {[PICKS.strip, PICKS.strip2].map((row, r) => (
+          <div className="strip-wrap rv" key={r} style={r ? { marginTop: 14 } : undefined}>
+            <div className={`strip${r ? " strip-2" : ""}`}>
+              {row.map((n) => (
+                <figure key={n}>
+                  <Pic i={img(n, "שלושת הקצבים")} />
+                </figure>
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
       </section>
 
       <Visit />
 
       <section className="cta-band">
-        <div className="bg" aria-hidden="true">
-          <Pic i={img(PICKS.cta, "")} full />
+        <div className="bg bg-mosaic" aria-hidden="true">
+          {PICKS.ctaMosaic.map((n) => (
+            <Pic key={n} i={img(n, "")} />
+          ))}
         </div>
         <div className="wrap rv">
           <span className="eyebrow">נתראה ליד האש</span>
