@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import LeadForm from "@/components/LeadForm";
 import Reels from "@/components/Reels";
 import Pic from "@/components/Pic";
+import FeatureVideo from "@/components/FeatureVideo";
 import { eventVideos, img, video } from "@/lib/media";
 import { PICKS } from "@/lib/picks";
 import { SITE } from "@/lib/site";
@@ -33,13 +34,36 @@ export default function EventsPage() {
   const reels = eventVideos();
   return (
     <>
-      <PageHero
-        eyebrow="אירועים"
-        title="כל הטוב הזה, גם באירוע שלכם"
-        lead="חדר VIP פרטי עד 40 אורחים, תפריט בשרים כשר ומותאם, וצוות שמעניק לכם ולאורחים שלכם חוויה קולינרית מושלמת."
-        image={img(PICKS.eventsHero, "")}
-        video={main ? { src: main, poster: main.replace(".mp4", ".jpg") } : null}
-      />
+      {main ? (
+        <section className="ev-hero">
+          <div className="phero-bg" aria-hidden="true">
+            <Pic i={img(PICKS.eventsHero, "")} full eager />
+          </div>
+          <div className="wrap ev-hero-in">
+            <div className="ev-hero-text">
+              <span className="eyebrow">אירועים</span>
+              <h1 className="h-xl">כל הטוב הזה, גם באירוע שלכם</h1>
+              <p className="lead">חדר VIP פרטי עד 40 אורחים, תפריט בשרים כשר ומותאם, וצוות שמעניק לכם ולאורחים שלכם חוויה קולינרית מושלמת.</p>
+              <div className="btns">
+                <a className="btn btn-solid" href="#lead">
+                  לבדיקת תאריך
+                </a>
+                <a className="btn btn-ghost" href={SITE.phoneHref}>
+                  {SITE.phone}
+                </a>
+              </div>
+            </div>
+            <FeatureVideo src={main} poster={main.replace(".mp4", ".jpg")} label="סרטון: איך נראה אירוע בשלושת הקצבים" />
+          </div>
+        </section>
+      ) : (
+        <PageHero
+          eyebrow="אירועים"
+          title="כל הטוב הזה, גם באירוע שלכם"
+          lead="חדר VIP פרטי עד 40 אורחים, תפריט בשרים כשר ומותאם, וצוות שמעניק לכם ולאורחים שלכם חוויה קולינרית מושלמת."
+          image={img(PICKS.eventsHero, "")}
+        />
+      )}
 
       <section className="sec">
         <div className="wrap split">

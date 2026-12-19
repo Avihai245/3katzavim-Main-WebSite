@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Pic from "@/components/Pic";
+import FeatureVideo from "@/components/FeatureVideo";
 import Visit from "@/components/Visit";
 import { img, video } from "@/lib/media";
 import { PICKS } from "@/lib/picks";
@@ -31,8 +32,8 @@ export default function AboutPage() {
               בחום ובשפע. כך נולדה מסעדת שלושת הקצבים.
             </p>
           </div>
-          <div className="split-media rv">
-            {film ? <video src={film} poster={film.replace(".mp4", ".jpg")} controls playsInline preload="metadata" /> : <Pic i={img(PICKS.aboutSide, "המסעדה")} />}
+          <div className="rv">
+            {film ? <FeatureVideo src={film} poster={film.replace(".mp4", ".jpg")} label="סרטון על מסעדת שלושת הקצבים" /> : <div className="split-media"><Pic i={img(PICKS.aboutSide, "המסעדה")} /></div>}
           </div>
         </div>
       </section>
