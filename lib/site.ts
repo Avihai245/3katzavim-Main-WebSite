@@ -10,6 +10,7 @@ export const SITE = {
   privacyEmail: "alexamor7@gmail.com",
   address: "ראובן ברקת 16, נתניה",
   reserveUrl: "https://ontopo.com/he/il/page/21390448",
+  shopUrl: "https://shop.3katzavim.com",
   wazeUrl: "https://waze.com/ul?q=%D7%A8%D7%90%D7%95%D7%91%D7%9F%20%D7%91%D7%A8%D7%A7%D7%AA%2016%20%D7%A0%D7%AA%D7%A0%D7%99%D7%94&navigate=yes",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=%D7%A8%D7%90%D7%95%D7%91%D7%9F%20%D7%91%D7%A8%D7%A7%D7%AA%2016%20%D7%A0%D7%AA%D7%A0%D7%99%D7%94",
   mapEmbed: "https://maps.google.com/maps?q=%D7%A8%D7%90%D7%95%D7%91%D7%9F%20%D7%91%D7%A8%D7%A7%D7%AA%2016%20%D7%A0%D7%AA%D7%A0%D7%99%D7%94&z=16&output=embed",

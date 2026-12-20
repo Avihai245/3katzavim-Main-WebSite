@@ -48,6 +48,9 @@ export default function Header({ logo }: { logo: string | null }) {
                 {n.label}
               </Link>
             ))}
+            <a href={SITE.shopUrl} target="_blank" rel="noopener">
+              הזמנה אונליין
+            </a>
           </nav>
           <div className="hdr-cta">
             <a className="btn btn-ghost btn-sm" href={SITE.phoneHref}>
@@ -76,6 +79,9 @@ export default function Header({ logo }: { logo: string | null }) {
             {n.label}
           </Link>
         ))}
+        <a className="dl" href={SITE.shopUrl} target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>
+          הזמנה אונליין
+        </a>
         <div className="drawer-cta">
           <a className="btn btn-solid" href={SITE.reserveUrl} target="_blank" rel="noopener" tabIndex={open ? 0 : -1}>
             הזמנת שולחן

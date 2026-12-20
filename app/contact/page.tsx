@@ -26,6 +26,9 @@ export default function ContactPage() {
               <a className="btn btn-solid" href={SITE.reserveUrl} target="_blank" rel="noopener">
                 הזמנת שולחן באונטופו
               </a>
+              <a className="btn btn-solid" href={SITE.shopUrl} target="_blank" rel="noopener">
+                הזמנה אונליין למשלוח ואיסוף
+              </a>
               <a className="btn btn-ghost" href={SITE.phoneHref}>
                 <IconPhone size={17} /> {SITE.phone}
               </a>

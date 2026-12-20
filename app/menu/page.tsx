@@ -98,8 +98,8 @@ export default function MenuPage() {
             <a className="btn btn-solid" href={SITE.reserveUrl} target="_blank" rel="noopener">
               הזמנת שולחן
             </a>
-            <a className="btn btn-ghost" href={SITE.phoneHref}>
-              טייק אווי: {SITE.phone}
+            <a className="btn btn-ghost" href={SITE.shopUrl} target="_blank" rel="noopener">
+              הזמנה אונליין למשלוח ואיסוף
             </a>
           </div>
         </div>

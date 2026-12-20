@@ -33,6 +33,11 @@ export default function Footer() {
                   <Link href={n.href}>{n.label}</Link>
                 </li>
               ))}
+              <li>
+                <a href={SITE.shopUrl} target="_blank" rel="noopener">
+                  הזמנה אונליין
+                </a>
+              </li>
             </ul>
           </div>
           <div>
