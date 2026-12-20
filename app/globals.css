@@ -4,10 +4,12 @@
   --bg-3: #1c1715;
   --line: rgba(239, 230, 216, 0.12);
   --line-2: rgba(239, 230, 216, 0.22);
-  --cream: #efe6d8;
+  --cream: #f6f3f0;
   --muted: #a99d8d;
-  --brass: #c9a46a;
-  --brass-2: #e2c48f;
+  /* Brand red (from the logo). --brass: fills, buttons, lines. --brass-2: red text on black (5.9:1). */
+  --brass: #c4202f;
+  --brass-hover: #a51e2d;
+  --brass-2: #ef5a66;
   --ember: #b4532a;
   --display: "Frank Ruhl Libre", "Times New Roman", serif;
   --body: "Heebo", system-ui, sans-serif;
@@ -67,7 +69,7 @@ p {
 }
 ::selection {
   background: var(--brass);
-  color: var(--bg);
+  color: #ffffff;
 }
 :focus-visible {
   outline: 2px solid var(--brass-2);
@@ -106,7 +108,7 @@ section {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.28em;
-  color: var(--brass);
+  color: var(--brass-2);
 }
 .eyebrow::before {
   content: "";
@@ -155,10 +157,10 @@ section {
 }
 .btn-solid {
   background: var(--brass);
-  color: #17110b;
+  color: #ffffff;
 }
 .btn-solid:hover {
-  background: var(--brass-2);
+  background: var(--brass-hover);
 }
 .btn-ghost {
   border-color: var(--line-2);
@@ -220,7 +222,7 @@ section {
   font-family: var(--body);
   font-size: 10.5px;
   letter-spacing: 0.3em;
-  color: var(--brass);
+  color: var(--brass-2);
   margin-top: 6px;
   font-weight: 400;
 }
@@ -642,7 +644,7 @@ section {
 .story-num {
   font-family: var(--display);
   font-size: 15px;
-  color: var(--brass);
+  color: var(--brass-2);
   letter-spacing: 0.2em;
 }
 .story-step h3 {
@@ -1034,7 +1036,7 @@ section {
 .mi-price {
   font-family: var(--display);
   font-size: 22px;
-  color: var(--brass-2);
+  color: var(--cream);
   white-space: nowrap;
 }
 .mi-price::after {
@@ -1047,7 +1049,7 @@ section {
   margin-top: 4px;
 }
 .mi-w {
-  color: var(--brass);
+  color: var(--brass-2);
   font-size: 13px;
   margin-inline-start: 8px;
   font-family: var(--body);
@@ -1364,7 +1366,7 @@ section {
   font-family: var(--body);
   font-size: 13px;
   letter-spacing: 0.24em;
-  color: var(--brass);
+  color: var(--brass-2);
   font-weight: 500;
   margin-bottom: 18px;
 }
@@ -1457,7 +1459,7 @@ section {
 }
 .fab .ph {
   background: var(--brass);
-  color: #17110b;
+  color: #ffffff;
 }
 .mobile-bar {
   display: none;
@@ -1496,7 +1498,7 @@ section {
   }
   .mobile-bar a.r {
     background: var(--brass);
-    color: #17110b;
+    color: #ffffff;
     border-color: var(--brass);
     font-weight: 500;
   }
