@@ -1928,3 +1928,20 @@ html.a11y-still .rv,
 .sec.manifesto-sec {
   padding-bottom: clamp(30px, 4vw, 60px);
 }
+.phero-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.phero-mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .phero-mosaic {
+    grid-template-columns: 1fr 1fr;
+  }
+  .phero-mosaic > :nth-child(3) {
+    display: none;
+  }
+}

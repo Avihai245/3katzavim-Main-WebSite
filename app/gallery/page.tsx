@@ -23,6 +23,7 @@ export default function GalleryPage() {
                 .map((v) => video(v))
                 .filter((v): v is string => !!v)
                 .map((src) => ({ src, poster: src.replace(".mp4", ".jpg") }))}
+              autoFirst
             />
           </div>
         </div>

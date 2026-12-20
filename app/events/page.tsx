@@ -108,6 +108,25 @@ export default function EventsPage() {
         </div>
       </section>
 
+      {reels.length > 0 && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sec-head rv">
+              <div>
+                <span className="eyebrow">מהאירועים שלנו</span>
+                <h2 className="h-lg">ככה זה נראה אצלנו</h2>
+              </div>
+              <a className="btn btn-ghost" href={SITE.instagram} target="_blank" rel="noopener">
+                עוד באינסטגרם
+              </a>
+            </div>
+            <div className="rv">
+              <Reels videos={reels} autoFirst />
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="sec-tight">
         <div className="wrap">
           <div className="sec-head rv">
@@ -128,25 +147,6 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
-
-      {reels.length > 0 && (
-        <section className="sec">
-          <div className="wrap">
-            <div className="sec-head rv">
-              <div>
-                <span className="eyebrow">מהאירועים שלנו</span>
-                <h2 className="h-lg">ככה זה נראה אצלנו</h2>
-              </div>
-              <a className="btn btn-ghost" href={SITE.instagram} target="_blank" rel="noopener">
-                עוד באינסטגרם
-              </a>
-            </div>
-            <div className="rv">
-              <Reels videos={reels} />
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="sec-tight" style={{ background: "var(--bg-2)" }}>
         <div className="wrap">

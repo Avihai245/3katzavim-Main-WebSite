@@ -16,7 +16,7 @@ const slug = (i: number) => `s${i}`;
 export default function MenuPage() {
   return (
     <>
-      <PageHero eyebrow="התפריט" title="מהקצביה אל האש" lead="נתחים מובחרים, שיפודים על הגחלים ושפע של סלטי הבית. בתיאבון." image={img(PICKS.menuHero, "")} />
+      <PageHero eyebrow="התפריט" title="מהקצביה אל האש" lead="נתחים מובחרים, שיפודים על הגחלים ושפע של סלטי הבית. בתיאבון." mosaic={["gallery-37", "gallery-27", "gallery-43"].map((n) => img(n, ""))} />
       <nav className="menu-tabs" aria-label="קטגוריות בתפריט">
         <div className="wrap">
           {MENU.map((s, i) => (

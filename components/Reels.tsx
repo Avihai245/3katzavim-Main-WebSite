@@ -5,7 +5,7 @@ import { IconPlay } from "./Icons";
 type V = { src: string; poster: string | null };
 
 /** Vertical videos that preview muted on hover; click opens with sound. */
-export default function Reels({ videos }: { videos: V[] }) {
+export default function Reels({ videos, autoFirst }: { videos: V[]; autoFirst?: boolean }) {
   const [open, setOpen] = useState<V | null>(null);
 
   useEffect(() => {
@@ -27,9 +27,9 @@ export default function Reels({ videos }: { videos: V[] }) {
             aria-label={`צפייה בסרטון ${n + 1}`}
             onClick={() => setOpen(v)}
             onMouseEnter={(e) => e.currentTarget.querySelector("video")?.play().catch(() => {})}
-            onMouseLeave={(e) => e.currentTarget.querySelector("video")?.pause()}
+            onMouseLeave={(e) => !(autoFirst && n === 0) && e.currentTarget.querySelector("video")?.pause()}
           >
-            <video src={v.src + "#t=0.5"} poster={v.poster ?? undefined} muted loop playsInline preload="metadata" />
+            <video src={autoFirst && n === 0 ? v.src : v.src + "#t=0.5"} poster={v.poster ?? undefined} muted loop playsInline autoPlay={autoFirst && n === 0} preload="metadata" />
             <span className="play">
               <IconPlay />
             </span>
