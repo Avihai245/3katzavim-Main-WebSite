@@ -17,7 +17,7 @@ export default function AboutPage() {
   const film = video("videos/restaurant.mp4");
   return (
     <>
-      <PageHero eyebrow="אודות" title="משפחה של קצבים" lead="מסעדת בשרים כשרה ואקסקלוסיבית בנתניה." image={img(PICKS.about, "")} />
+      <PageHero eyebrow="אודות" title="משפחה של קצבים" lead="מסעדת בשרים כשרה ואקסקלוסיבית בנתניה." mosaic={["gallery-17", "gallery-21", "gallery-19"].map((n) => img(n, ""))} />
       <section className="sec">
         <div className="wrap split">
           <div className="split-body rv">
