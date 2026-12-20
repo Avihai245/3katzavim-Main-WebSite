@@ -9,24 +9,46 @@ export default function Footer() {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <img src="/images/full/logo.webp" alt="שלושת הקצבים, מסעדת בשרים כשרה" width={182} height={75} loading="lazy" />
+            <img
+              src="/images/full/logo.webp"
+              alt="שלושת הקצבים, מסעדת בשרים כשרה"
+              width={182}
+              height={75}
+              loading="lazy"
+            />
             <p style={{ marginTop: 18, maxWidth: "34ch" }}>
-              מסעדת בשרים כשרה בהשגחת הרבנות, נתניה. המיטב מהקצביה, ישר אל הצלחת שלכם.
+              מסעדת בשרים כשרה בהשגחת הרבנות, נתניה. המיטב מהקצביה, ישר אל הצלחת
+              שלכם.
             </p>
             <div className="social">
-              <a href={SITE.instagram} target="_blank" rel="noopener" aria-label="אינסטגרם">
+              <a
+                href={SITE.instagram}
+                target="_blank"
+                rel="noopener"
+                aria-label="אינסטגרם"
+              >
                 <IconInstagram />
               </a>
-              <a href={SITE.facebook} target="_blank" rel="noopener" aria-label="פייסבוק">
+              <a
+                href={SITE.facebook}
+                target="_blank"
+                rel="noopener"
+                aria-label="פייסבוק"
+              >
                 <IconFacebook />
               </a>
-              <a href={SITE.whatsappHref} target="_blank" rel="noopener" aria-label="וואטסאפ">
+              <a
+                href={SITE.whatsappHref}
+                target="_blank"
+                rel="noopener"
+                aria-label="וואטסאפ"
+              >
                 <IconWhatsapp size={20} />
               </a>
             </div>
           </div>
           <div>
-            <h4>ניווט</h4>
+            <h2>ניווט</h2>
             <ul>
               {NAV.map((n) => (
                 <li key={n.href}>
@@ -41,7 +63,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>שעות פתיחה</h4>
+            <h2>שעות פתיחה</h2>
             <ul>
               {HOURS.map((h) => (
                 <li key={h.day}>
@@ -51,7 +73,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>יצירת קשר</h4>
+            <h2>יצירת קשר</h2>
             <ul>
               <li>
                 <a href={SITE.mapsUrl} target="_blank" rel="noopener">
@@ -73,7 +95,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="ftr-bottom">
-          <span>© {new Date().getFullYear()} {SITE.name}. כל הזכויות שמורות.</span>
+          <span>
+            © {new Date().getFullYear()} {SITE.name}. כל הזכויות שמורות.
+          </span>
           <nav aria-label="מידע משפטי">
             <Link href="/privacy">מדיניות פרטיות</Link>
             <Link href="/accessibility">הצהרת נגישות</Link>

@@ -3,7 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import type { Img } from "@/lib/media";
 import Pic from "./Pic";
 
-export type Step = { num: string; title: string; text: string; img: Img | null };
+export type Step = {
+  num: string;
+  title: string;
+  text: string;
+  img: Img | null;
+};
 
 /** Pinned scroll story: image cross-fades with gentle zoom, text steps change with progress. */
 export default function Story({ steps }: { steps: Step[] }) {
@@ -11,13 +16,19 @@ export default function Story({ steps }: { steps: Step[] }) {
   const [isStatic, setStatic] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-still")) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.classList.contains("a11y-still")
+    ) {
       setStatic(true);
       return;
     }
     let ctx: { revert: () => void } | undefined;
     (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       gsap.registerPlugin(ScrollTrigger);
       ScrollTrigger.config({ ignoreMobileResize: true });
       ctx = gsap.context(() => {
@@ -43,7 +54,12 @@ export default function Story({ steps }: { steps: Step[] }) {
           if (i < steps.length - 1) {
             tl.to(slides[i + 1], { opacity: 1, duration: 0.25 }, at + 0.8);
             tl.to(texts[i], { opacity: 0, y: -24, duration: 0.18 }, at + 0.78);
-            tl.fromTo(texts[i + 1], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2 }, at + 0.92);
+            tl.fromTo(
+              texts[i + 1],
+              { opacity: 0, y: 24 },
+              { opacity: 1, y: 0, duration: 0.2 },
+              at + 0.92,
+            );
           }
         });
       }, root);
@@ -53,7 +69,11 @@ export default function Story({ steps }: { steps: Step[] }) {
   }, [steps]);
 
   return (
-    <section ref={root} className={`story${isStatic ? " static" : ""}`} aria-label="הסיפור שלנו">
+    <section
+      ref={root}
+      className={`story${isStatic ? " static" : ""}`}
+      aria-label="הסיפור שלנו"
+    >
       <div className="wrap story-pin">
         <div className="story-media">
           {steps.map((s, i) => (
@@ -65,9 +85,13 @@ export default function Story({ steps }: { steps: Step[] }) {
         <div>
           <div className="story-text">
             {steps.map((s, i) => (
-              <div className="story-step" key={i} aria-hidden={isStatic ? undefined : i > 0}>
+              <div
+                className="story-step"
+                key={i}
+                aria-hidden={isStatic ? undefined : i > 0}
+              >
                 <span className="story-num">{s.num}</span>
-                <h3>{s.title}</h3>
+                <h2>{s.title}</h2>
                 <p>{s.text}</p>
               </div>
             ))}
