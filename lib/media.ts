@@ -20,10 +20,13 @@ export function img(name: string, alt: string): Img | null {
   return { src: `/images/full/${name}.webp`, thumb: `/images/thumb/${name}.webp`, w: m.w, h: m.h, alt };
 }
 
+// Same photo as another gallery image (different crop): 10 = 01, 35 = 36, 44 = 43
+const DUPLICATES = ["gallery-10", "gallery-35", "gallery-44"];
+
 export function galleryImages(): Img[] {
   const m = manifest();
   return Object.keys(m)
-    .filter((k) => k.startsWith("gallery-"))
+    .filter((k) => k.startsWith("gallery-") && !DUPLICATES.includes(k))
     .sort()
     .map((k) => ({
       src: `/images/full/${k}.webp`,

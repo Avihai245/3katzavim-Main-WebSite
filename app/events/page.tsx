@@ -27,7 +27,7 @@ const STEPS = [
   { n: "03", t: "נהנים", d: "אתם מגיעים ונהנים, ואנחנו דואגים לכל השאר." },
 ];
 
-const PLACE = ["gallery-09", "gallery-01", "gallery-06", "gallery-13", "gallery-08", "gallery-37", "gallery-12", "gallery-15", "gallery-40", "gallery-11", "gallery-43", "gallery-03", "gallery-44", "gallery-22"];
+const PLACE = ["gallery-09", "gallery-01", "gallery-06", "gallery-13", "gallery-08", "gallery-37", "gallery-12", "gallery-15", "gallery-40", "gallery-11", "gallery-43", "gallery-03", "gallery-48", "gallery-22"];
 
 export default function EventsPage() {
   const main = video("videos/events/main.mp4");
