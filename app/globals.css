@@ -6,10 +6,10 @@
   --line-2: rgba(239, 230, 216, 0.22);
   --cream: #f6f3f0;
   --muted: #a99d8d;
-  /* Brand red (from the logo). --brass: fills, buttons, lines. --brass-2: red text on black (5.9:1). */
-  --brass: #c4202f;
-  --brass-hover: #a51e2d;
-  --brass-2: #ef5a66;
+  /* Brand wine (from the logo's rule). --brass: lines and fills. --brass-2: wine text on black (6:1). */
+  --brass: #8e2a36;
+  --brass-hover: #7a1f2b;
+  --brass-2: #c77882;
   --ember: #b4532a;
   --display: "Frank Ruhl Libre", "Times New Roman", serif;
   --body: "Heebo", system-ui, sans-serif;
@@ -156,11 +156,12 @@ section {
   transform: scale(0.98);
 }
 .btn-solid {
-  background: var(--brass);
-  color: #ffffff;
+  background: var(--cream);
+  color: var(--bg);
 }
 .btn-solid:hover {
-  background: var(--brass-hover);
+  background: var(--brass);
+  color: #ffffff;
 }
 .btn-ghost {
   border-color: var(--line-2);
@@ -1458,8 +1459,8 @@ section {
   background: #1f9d55;
 }
 .fab .ph {
-  background: var(--brass);
-  color: #ffffff;
+  background: var(--cream);
+  color: var(--bg);
 }
 .mobile-bar {
   display: none;
@@ -1497,9 +1498,9 @@ section {
     border: 1px solid var(--line-2);
   }
   .mobile-bar a.r {
-    background: var(--brass);
-    color: #ffffff;
-    border-color: var(--brass);
+    background: var(--cream);
+    color: var(--bg);
+    border-color: var(--cream);
     font-weight: 500;
   }
   body {
