@@ -5,6 +5,9 @@ import { SITE } from "@/lib/site";
 import { IconPhone, IconWhatsapp, IconCalendar } from "./Icons";
 
 /** Reveal-on-scroll, smooth scroll (Lenis) and the mobile action bar. */
+type LenisLike = { raf: (t: number) => void; destroy: () => void; stop: () => void; start: () => void; on: (e: string, f: () => void) => void; scrollTo: (t: number, o?: { immediate?: boolean; force?: boolean }) => void };
+let lenisRef: LenisLike | null = null;
+
 export default function Effects() {
   const path = usePathname();
 
@@ -31,13 +34,14 @@ export default function Effects() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let lenis: { raf: (t: number) => void; destroy: () => void; stop: () => void; start: () => void; on: (e: string, f: () => void) => void } | null = null;
+    let lenis: LenisLike | null = null;
     let id = 0;
     let mo: MutationObserver | null = null;
     (async () => {
       const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([import("lenis"), import("gsap"), import("gsap/ScrollTrigger")]);
       gsap.registerPlugin(ScrollTrigger);
-      lenis = new Lenis({ lerp: 0.11, smoothWheel: true }) as unknown as typeof lenis;
+      lenis = new Lenis({ lerp: 0.11, smoothWheel: true }) as unknown as LenisLike;
+      lenisRef = lenis;
       lenis!.on("scroll", ScrollTrigger.update);
       const loop = (t: number) => {
         lenis!.raf(t);
@@ -56,11 +60,21 @@ export default function Effects() {
       cancelAnimationFrame(id);
       mo?.disconnect();
       lenis?.destroy();
+      lenisRef = null;
     };
   }, []);
 
+  // New page starts at the top: Lenis keeps its own scroll target, so reset it too.
   useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (window.location.hash) return;
+    lenisRef?.scrollTo(0, { immediate: true, force: true });
     window.scrollTo(0, 0);
+    const t = requestAnimationFrame(() => {
+      lenisRef?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo(0, 0);
+    });
+    return () => cancelAnimationFrame(t);
   }, [path]);
 
   useEffect(() => {
