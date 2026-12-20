@@ -47,9 +47,17 @@ export default function Home() {
             <br />
             <span className="gold">ישר אל הצלחת</span>
           </h1>
-          <p className="hero-sub">שלושת הקצבים, מסעדת הבשרים החדשה של נתניה. נתחים מובחרים, אש אמיתית ואירוח שלא שוכחים.</p>
+          <p className="hero-sub">
+            שלושת הקצבים, מסעדת הבשרים החדשה של נתניה. נתחים מובחרים, אש אמיתית
+            ואירוח שלא שוכחים.
+          </p>
           <div className="hero-btns">
-            <a className="btn btn-solid" href={SITE.reserveUrl} target="_blank" rel="noopener">
+            <a
+              className="btn btn-solid"
+              href={SITE.reserveUrl}
+              target="_blank"
+              rel="noopener"
+            >
               הזמנת שולחן
             </a>
             <Link className="btn btn-ghost" href="/menu">
@@ -99,7 +107,12 @@ export default function Home() {
           </div>
           <div className="sig-grid">
             {sig.map((s, i) => (
-              <Link href="/menu" className="sig-card rv" key={s.t} style={{ transitionDelay: `${i * 0.12}s` }}>
+              <Link
+                href="/menu"
+                className="sig-card rv"
+                key={s.t}
+                style={{ transitionDelay: `${i * 0.12}s` }}
+              >
                 <Pic i={img(PICKS.signature[i], s.t)} />
                 <div className="cap">
                   <h3>{s.t}</h3>
@@ -120,8 +133,8 @@ export default function Home() {
             <span className="eyebrow">אירועים</span>
             <h2 className="h-lg">כל הטוב הזה, גם באירוע שלכם</h2>
             <p className="lead">
-              חדר ה-VIP של המסעדה מארח עד 40 אורחים בפרטיות מלאה. ימי הולדת, אירועים משפחתיים וארוחות חברה, עם תפריט מותאם וצוות שדואג לכל
-              פרט.
+              חדר ה-VIP של המסעדה מארח עד 40 אורחים בפרטיות מלאה. ימי הולדת,
+              אירועים משפחתיים וארוחות חברה, עם תפריט מותאם וצוות שדואג לכל פרט.
             </p>
             <div className="facts">
               <div>
@@ -160,13 +173,22 @@ export default function Home() {
           </Link>
         </div>
         {[PICKS.strip, PICKS.strip2].map((row, r) => (
-          <div className="strip-wrap rv" key={r} style={r ? { marginTop: 14 } : undefined}>
+          <div
+            className="strip-wrap rv"
+            key={r}
+            style={r ? { marginTop: 14 } : undefined}
+          >
             <div className={`strip${r ? " strip-2" : ""}`}>
-              {row.map((n) => (
-                <figure key={n}>
-                  <Pic i={img(n, "שלושת הקצבים")} />
-                </figure>
-              ))}
+              {[0, 1].map((copy) =>
+                row.map((n) => (
+                  <figure
+                    key={`${copy}-${n}`}
+                    aria-hidden={copy ? true : undefined}
+                  >
+                    <Pic i={img(n, copy ? "" : "שלושת הקצבים")} />
+                  </figure>
+                )),
+              )}
             </div>
           </div>
         ))}
@@ -186,10 +208,20 @@ export default function Home() {
             השולחן שלכם מחכה
           </h2>
           <div className="btns">
-            <a className="btn btn-solid" href={SITE.reserveUrl} target="_blank" rel="noopener">
+            <a
+              className="btn btn-solid"
+              href={SITE.reserveUrl}
+              target="_blank"
+              rel="noopener"
+            >
               הזמנת שולחן באונטופו
             </a>
-            <a className="btn btn-ghost" href={SITE.whatsappHref} target="_blank" rel="noopener">
+            <a
+              className="btn btn-ghost"
+              href={SITE.whatsappHref}
+              target="_blank"
+              rel="noopener"
+            >
               שאלה בוואטסאפ
             </a>
           </div>
