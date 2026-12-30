@@ -41,7 +41,6 @@ export default function Home() {
       <section className="hero">
         <HeroVideo />
         <div className="wrap hero-in">
-          <p className="hero-kicker">מסעדת בשרים כשרה · נתניה</p>
           <h1>
             המיטב מהקצביה,
             <br />

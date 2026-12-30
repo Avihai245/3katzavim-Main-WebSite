@@ -407,13 +407,6 @@ section {
   padding-bottom: clamp(36px, 7vh, 80px);
   text-align: center;
 }
-.hero-kicker {
-  font-size: 14px;
-  letter-spacing: 0.34em;
-  color: var(--brass-2);
-  margin-bottom: 22px;
-  font-weight: 400;
-}
 .hero h1 {
   font-size: clamp(46px, 8vw, 118px);
   font-weight: 500;
