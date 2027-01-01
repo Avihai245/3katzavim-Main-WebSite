@@ -33,6 +33,10 @@ export default function LeadForm({ kind, title }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, kind, page: location.pathname }),
       });
+      if (r.status === 400) {
+        setState("idle");
+        return setErr("נא לבדוק את השם ומספר הטלפון ולשלוח שוב");
+      }
       if (!r.ok) throw new Error();
       setState("done");
     } catch {
@@ -58,6 +62,9 @@ export default function LeadForm({ kind, title }: Props) {
           {title}
         </h3>
       )}
+      <div style={{ display: "none" }} aria-hidden="true">
+        <input name="hp_ref" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="form-grid">
         <div className="field">
           <label htmlFor={`${kind}-name`}>שם מלא *</label>
