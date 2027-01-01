@@ -36,7 +36,7 @@ export default function AccessibilityPage() {
       <PageHero plain eyebrow="מידע משפטי" title="הצהרת נגישות" />
       <section className="sec-tight" style={{ paddingTop: 20 }}>
         <div className="wrap legal">
-          <p className="updated">עודכן לאחרונה: 20 בדצמבר 2026</p>
+          <p className="updated">עודכן לאחרונה: 1 בינואר 2027</p>
 
           <h2>מבוא</h2>
           <p>הזירה האינטרנטית הנה פלטפורמה לביטוי וייצוג עצמי, היא משמשת אותנו כזירה חברתית ופוליטית.</p>
@@ -79,7 +79,7 @@ export default function AccessibilityPage() {
             טכנולוגיות מסייעות לנגישות.
           </p>
           <p>עצם היות אתר זה נגיש, צוין במקום בולט באתר.</p>
-          <p>הנגשת האתר מותאמת לדפדפנים המובילים: Chrome, Safari, Edge, Firefox (וכן Internet Explorer 11 בגרסאות ישנות).</p>
+          <p>הנגשת האתר מותאמת לדפדפנים המובילים: Chrome, Safari, Edge, Firefox.</p>
           <h3>כיצד עובדת ההנגשה באתר?</h3>
           <p>
             באתר מוצב תפריט נגישות. לחיצה על התפריט באמצעות העכבר או ניווט בעזרת כפתור TAB שבמקלדת מאפשרת פתיחת כפתורי ההנגשה. כדי לסגור את התפריט
@@ -114,7 +114,7 @@ export default function AccessibilityPage() {
           <p>נשתדל להשיב לפניות בנושא נגישות בתוך זמן סביר.</p>
 
           <p className="updated" style={{ marginTop: 30 }}>
-            הצהרת הנגישות המקורית תקפה נכון לתאריך 6.6.2021. ההצהרה עודכנה עם הקמת האתר החדש בתאריך 20.12.2026.
+            הצהרת הנגישות המקורית תקפה נכון לתאריך 6.6.2021. ההצהרה עודכנה עם הקמת האתר החדש בתאריך 20.12.2026, ושוב בתאריך 1.1.2027.
           </p>
         </div>
       </section>
